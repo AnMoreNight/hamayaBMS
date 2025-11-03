@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>請求管理 - HAMAYAシステム</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- HAMAYA Scripts -->
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="invoices-list.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- トップバー -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">
+          <span class="material-icons">menu</span>
+        </button>
+        <div class="logo">HAMAYA</div>
+      </div>
+
+      <div class="topbar-center">
+        <input type="text" class="search-box" placeholder="案件、顧客、見積を検索...">
+      </div>
+
+      <div class="topbar-right">
+        <div class="notification-icon">
+          <span class="material-icons">notifications</span>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-avatar">
+          <div class="avatar-circle">田</div>
+          <span>田中太郎</span>
+        </div>
+        <div style="font-size: 24px; color: #6B7280; cursor: pointer;">
+          <span class="material-icons">settings</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- サイドバー -->
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <ul class="sidebar-menu">
+          <li class="sidebar-menu-item" onclick="location.href='index.html'">
+            <span class="sidebar-menu-item-icon material-icons">dashboard</span>
+            <span>ダッシュボード</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='projects.html'">
+            <span class="sidebar-menu-item-icon material-icons">assignment</span>
+            <span>案件管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='customers.html'">
+            <span class="sidebar-menu-item-icon material-icons">people</span>
+            <span>顧客管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='quotations.html'">
+            <span class="sidebar-menu-item-icon material-icons">description</span>
+            <span>見積管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">architecture</span>
+            <span>図面・積算</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='contracts.html'">
+            <span class="sidebar-menu-item-icon material-icons">article</span>
+            <span>契約管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">engineering</span>
+            <span>工程管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">photo_camera</span>
+            <span>現場管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">account_balance_wallet</span>
+            <span>原価管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">shopping_cart</span>
+            <span>発注管理</span>
+          </li>
+          <li class="sidebar-menu-item active" onclick="location.href='invoices.html'">
+            <span class="sidebar-menu-item-icon material-icons">receipt</span>
+            <span>請求管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">payment</span>
+            <span>入金管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">link</span>
+            <span>ダンドリ連携</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">bar_chart</span>
+            <span>レポート</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">settings</span>
+            <span>設定</span>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- モバイル用オーバーレイ -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+
+      <!-- パンくずリスト -->
+      <nav class="breadcrumb">
+        <div class="breadcrumb-item">ホーム</div>
+        <span class="material-icons" style="font-size: 16px; color: #9CA3AF;">chevron_right</span>
+        <div class="breadcrumb-item">請求管理</div>
+      </nav>
+
+      <!-- ページヘッダー -->
+      <div class="page-header">
+        <h1 class="page-title">請求管理</h1>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary">
+            <span class="material-icons" style="font-size: 18px;">file_download</span>
+            エクスポート
+          </button>
+          <button class="btn btn-primary" onclick="showNewInvoiceForm()">
+            <span class="material-icons" style="font-size: 18px;">add</span>
+            新規請求
+          </button>
+          <span style="margin-left: 16px; line-height: 40px; color: var(--grey-600);" id="result-count">0件</span>
+        </div>
+      </div>
+
+      <!-- アラート表示エリア -->
+      <div id="invoice-alerts" style="margin-bottom: 24px;"></div>
+
+      <!-- 検索・フィルタエリア -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+          <div style="flex: 1;">
+            <input type="text" id="search-input" class="search-box" placeholder="🔍 請求番号、顧客名で検索..." style="width: 100%;">
+          </div>
+          <button class="btn btn-secondary">
+            <span class="material-icons" style="font-size: 18px;">tune</span>
+            詳細検索
+          </button>
+        </div>
+
+        <!-- ステータスフィルタ -->
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">すべて</button>
+          <button class="filter-tab" data-filter="draft">下書き</button>
+          <button class="filter-tab" data-filter="issued">発行済</button>
+          <button class="filter-tab" data-filter="paid">入金済</button>
+          <button class="filter-tab" data-filter="overdue">期日超過</button>
+        </div>
+      </div>
+
+      <!-- 請求テーブル -->
+      <div class="card">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 120px;">請求番号</th>
+                <th style="width: 200px;">顧客名</th>
+                <th>件名</th>
+                <th style="width: 110px;">請求日</th>
+                <th style="width: 110px;">支払期限</th>
+                <th style="width: 140px; text-align: right;">金額(税込)</th>
+                <th style="width: 120px; text-align: center;">ステータス</th>
+                <th style="width: 80px; text-align: center;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="invoices-tbody">
+              <!-- 請求データは動的に生成されます -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 未請求納品カード -->
+      <div class="card" style="margin-top: 24px;">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--grey-200);">
+          <h2 style="font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+            <span class="material-icons" style="color: var(--status-warning);">warning</span>
+            未請求納品
+          </h2>
+          <span id="unbilled-count" style="color: var(--grey-600);">0件</span>
+        </div>
+        <div id="unbilled-deliveries-list">
+          <!-- 未請求納品は動的に生成されます -->
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // サイドバーの開閉
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+
+    // サイドバーメニューのクリック
+    document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar-menu-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+
+        // モバイルの場合はメニューをクリックしたら閉じる
+        if (window.innerWidth <= 767) {
+          toggleSidebar();
+        }
+      });
+    });
+
+    // フィルタタブのクリック
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

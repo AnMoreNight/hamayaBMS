@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山田様邸 新築工事 - HAMAYAシステム</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- トップバー -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">
+          <span class="material-icons">menu</span>
+        </button>
+        <div class="logo">HAMAYA</div>
+      </div>
+
+      <div class="topbar-center">
+        <input type="text" class="search-box" placeholder="案件、顧客、見積を検索...">
+      </div>
+
+      <div class="topbar-right">
+        <div class="notification-icon">
+          <span class="material-icons">notifications</span>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-avatar">
+          <div class="avatar-circle">田</div>
+          <span>田中太郎</span>
+        </div>
+        <div style="font-size: 24px; color: #6B7280; cursor: pointer;">
+          <span class="material-icons">settings</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- サイドバー -->
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <ul class="sidebar-menu">
+          <li class="sidebar-menu-item" onclick="location.href='index.html'">
+            <span class="sidebar-menu-item-icon material-icons">dashboard</span>
+            <span>ダッシュボード</span>
+          </li>
+          <li class="sidebar-menu-item active" onclick="location.href='projects.html'">
+            <span class="sidebar-menu-item-icon material-icons">assignment</span>
+            <span>案件管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='customers.html'">
+            <span class="sidebar-menu-item-icon material-icons">people</span>
+            <span>顧客管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='quotations.html'">
+            <span class="sidebar-menu-item-icon material-icons">description</span>
+            <span>見積管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">architecture</span>
+            <span>図面・積算</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='contracts.html'">
+            <span class="sidebar-menu-item-icon material-icons">article</span>
+            <span>契約管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">engineering</span>
+            <span>工程管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">photo_camera</span>
+            <span>現場管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">account_balance_wallet</span>
+            <span>原価管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">shopping_cart</span>
+            <span>発注管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='invoices.html'">
+            <span class="sidebar-menu-item-icon material-icons">receipt</span>
+            <span>請求管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">payment</span>
+            <span>入金管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">link</span>
+            <span>ダンドリ連携</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">bar_chart</span>
+            <span>レポート</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">settings</span>
+            <span>設定</span>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- モバイル用オーバーレイ -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+
+      <!-- パンくずリスト -->
+      <nav class="breadcrumb">
+        <div class="breadcrumb-item">ホーム</div>
+        <span class="material-icons" style="font-size: 16px; color: #9CA3AF;">chevron_right</span>
+        <div class="breadcrumb-item">案件管理</div>
+        <span class="material-icons" style="font-size: 16px; color: #9CA3AF;">chevron_right</span>
+        <div class="breadcrumb-item">山田様邸 新築工事</div>
+      </nav>
+
+      <!-- 戻るボタン -->
+      <div style="margin-bottom: 16px;">
+        <a href="projects.html" style="display: inline-flex; align-items: center; gap: 4px; color: var(--grey-700);">
+          <span class="material-icons" style="font-size: 18px;">arrow_back</span>
+          一覧に戻る
+        </a>
+      </div>
+
+      <!-- ページヘッダー -->
+      <div class="page-header" style="margin-bottom: 8px;">
+        <div>
+          <h1 class="page-title">山田様邸 新築工事</h1>
+          <div style="font-size: 14px; color: var(--grey-500); margin-top: 4px;">
+            案件番号: PRJ-2025-0042
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <span class="badge badge-warning" style="font-size: 14px; padding: 8px 16px;">契約中</span>
+          <button class="btn btn-secondary">
+            <span class="material-icons" style="font-size: 18px;">edit</span>
+            編集
+          </button>
+          <button class="icon-button" onclick="showProjectMenu(event)">
+            <span class="material-icons">more_vert</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- タブナビゲーション -->
+      <nav class="tab-nav">
+        <button class="tab-nav-item active">概要</button>
+        <button class="tab-nav-item">見積</button>
+        <button class="tab-nav-item">契約</button>
+        <button class="tab-nav-item">工程</button>
+        <button class="tab-nav-item">現場</button>
+        <button class="tab-nav-item">原価</button>
+        <button class="tab-nav-item">請求</button>
+        <button class="tab-nav-item">履歴</button>
+      </nav>
+
+      <!-- 概要タブコンテンツ -->
+      <div class="info-grid">
+
+        <!-- 基本情報カード -->
+        <div class="card">
+          <h2 style="font-size: 18px; font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <span class="material-icons" style="color: #3B82F6;">info</span>
+            基本情報
+          </h2>
+          <div class="info-row">
+            <div class="info-label">顧客名:</div>
+            <div class="info-value">山田太郎様</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">案件種別:</div>
+            <div class="info-value">新築工事</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">物件住所:</div>
+            <div class="info-value">東京都渋谷区〇〇1-2-3</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">担当営業:</div>
+            <div class="info-value">田中太郎</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">作成日:</div>
+            <div class="info-value">2025年2月15日</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">更新日:</div>
+            <div class="info-value">2時間前</div>
+          </div>
+        </div>
+
+        <!-- 金額・工期カード -->
+        <div class="card">
+          <h2 style="font-size: 18px; font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <span class="material-icons" style="color: #10B981;">account_balance_wallet</span>
+            金額・工期
+          </h2>
+          <div class="info-row">
+            <div class="info-label">見積金額:</div>
+            <div class="info-value" style="font-weight: 500;">¥45,000,000</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">契約金額:</div>
+            <div class="info-value" style="font-weight: 500; color: #875A7B;">¥44,500,000</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">原価予算:</div>
+            <div class="info-value">¥32,000,000</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">粗利予定:</div>
+            <div class="info-value" style="color: var(--success); font-weight: 500;">¥12,500,000 (28.1%)</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">工期:</div>
+            <div class="info-value">2025年3月1日 〜 2025年8月31日</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">進捗率:</div>
+            <div class="info-value">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-weight: 500;">35%</span>
+                <div class="progress-bar" style="flex: 1;">
+                  <div class="progress-fill" style="width: 35%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- タスク・アラートカード -->
+      <div class="card" style="margin-bottom: 24px;">
+        <h2 style="font-size: 18px; font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+          <span class="material-icons" style="color: #F59E0B;">notifications_active</span>
+          タスク・アラート
+        </h2>
+
+        <div class="alert-card warning">
+          <span class="material-icons" style="color: var(--warning);">schedule</span>
+          <div>
+            <div style="font-weight: 500; margin-bottom: 4px;">中間検査予定</div>
+            <div style="font-size: 14px; color: var(--grey-700);">2025年5月15日に中間検査が予定されています</div>
+          </div>
+        </div>
+
+        <div class="alert-card info">
+          <span class="material-icons" style="color: var(--info);">pending_actions</span>
+          <div>
+            <div style="font-weight: 500; margin-bottom: 4px;">追加見積承認待ち</div>
+            <div style="font-size: 14px; color: var(--grey-700);">見積-2025-102-A の承認をお待ちしています</div>
+          </div>
+        </div>
+
+        <div class="alert-card success">
+          <span class="material-icons" style="color: var(--success);">check_circle</span>
+          <div>
+            <div style="font-weight: 500; margin-bottom: 4px;">基礎工事完了</div>
+            <div style="font-size: 14px; color: var(--grey-700);">2025年3月30日に基礎工事が完了しました</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 添付ファイルカード -->
+      <div class="card">
+        <h2 style="font-size: 18px; font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+          <span class="material-icons" style="color: #EC4899;">attach_file</span>
+          添付ファイル
+        </h2>
+
+        <ul class="file-list">
+          <li class="file-item">
+            <div class="file-info">
+              <span class="material-icons file-icon">description</span>
+              <div>
+                <div class="file-name">見積書_v1.pdf</div>
+                <span class="file-size">(1.2MB)</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;">
+              <span class="material-icons" style="font-size: 16px;">file_download</span>
+              ダウンロード
+            </button>
+          </li>
+
+          <li class="file-item">
+            <div class="file-info">
+              <span class="material-icons file-icon">description</span>
+              <div>
+                <div class="file-name">契約書.pdf</div>
+                <span class="file-size">(800KB)</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;">
+              <span class="material-icons" style="font-size: 16px;">file_download</span>
+              ダウンロード
+            </button>
+          </li>
+
+          <li class="file-item">
+            <div class="file-info">
+              <span class="material-icons file-icon">image</span>
+              <div>
+                <div class="file-name">図面_1F.pdf</div>
+                <span class="file-size">(3.5MB)</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;">
+              <span class="material-icons" style="font-size: 16px;">file_download</span>
+              ダウンロード
+            </button>
+          </li>
+
+          <li class="file-item">
+            <div class="file-info">
+              <span class="material-icons file-icon">photo_library</span>
+              <div>
+                <div class="file-name">現場写真_20250315.zip</div>
+                <span class="file-size">(12MB)</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;">
+              <span class="material-icons" style="font-size: 16px;">file_download</span>
+              ダウンロード
+            </button>
+          </li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 16px;">
+          <button class="btn btn-primary">
+            <span class="material-icons" style="font-size: 18px;">add</span>
+            ファイル追加
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- アクションメニュー（ポップアップ） -->
+  <div class="action-menu" id="action-menu" style="display: none;">
+    <div class="action-menu-item">
+      <span class="material-icons">description</span>
+      見積書作成
+    </div>
+    <div class="action-menu-item">
+      <span class="material-icons">calendar_today</span>
+      工程表作成
+    </div>
+    <div class="action-menu-item">
+      <span class="material-icons">content_copy</span>
+      複製
+    </div>
+    <div class="action-menu-item">
+      <span class="material-icons">share</span>
+      共有
+    </div>
+    <div class="action-menu-item" style="color: #EF4444;">
+      <span class="material-icons">archive</span>
+      アーカイブ
+    </div>
+  </div>
+
+  <script>
+    // サイドバーの開閉
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+
+    // サイドバーメニューのクリック
+    document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar-menu-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+
+        // モバイルの場合はメニューをクリックしたら閉じる
+        if (window.innerWidth <= 767) {
+          toggleSidebar();
+        }
+      });
+    });
+
+    // タブナビゲーションのクリック
+    document.querySelectorAll('.tab-nav-item').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.tab-nav-item').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        // 実際の実装ではここでタブコンテンツを切り替える
+        alert('タブ切り替え機能は実装時に追加されます');
+      });
+    });
+
+    // アクションメニュー表示
+    function showProjectMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('action-menu');
+      const button = event.currentTarget;
+      const rect = button.getBoundingClientRect();
+
+      menu.style.display = 'block';
+      menu.style.top = (rect.bottom + 5) + 'px';
+      menu.style.left = (rect.left - 150) + 'px';
+    }
+
+    // アクションメニューを閉じる
+    document.addEventListener('click', function() {
+      document.getElementById('action-menu').style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>

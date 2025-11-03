@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>契約詳細 - HAMAYA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <h1 class="logo">HAMAYA</h1>
+      <div class="search-bar">
+        <span class="material-icons">search</span>
+        <input type="text" placeholder="検索...">
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="icon-button">
+        <span class="material-icons">notifications</span>
+      </button>
+      <div class="user-menu">
+        <span class="material-icons">account_circle</span>
+        <span>田中太郎</span>
+      </div>
+      <button class="icon-button">
+        <span class="material-icons">settings</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item">
+          <span class="material-icons">dashboard</span>
+          <span>ダッシュボード</span>
+        </a>
+        <a href="projects.html" class="nav-item">
+          <span class="material-icons">construction</span>
+          <span>案件管理</span>
+        </a>
+        <a href="customers.html" class="nav-item">
+          <span class="material-icons">people</span>
+          <span>顧客管理</span>
+        </a>
+        <a href="contracts.html" class="nav-item active">
+          <span class="material-icons">article</span>
+          <span>契約管理</span>
+        </a>
+        <a href="quotations.html" class="nav-item">
+          <span class="material-icons">receipt_long</span>
+          <span>見積管理</span>
+        </a>
+        <a href="invoices.html" class="nav-item">
+          <span class="material-icons">attach_money</span>
+          <span>請求管理</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="material-icons">inventory_2</span>
+          <span>在庫管理</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="material-icons">settings</span>
+          <span>設定</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Breadcrumbs -->
+      <div class="breadcrumbs">
+        <a href="index.html">ホーム</a>
+        <span class="material-icons">chevron_right</span>
+        <a href="contracts.html">契約管理</a>
+        <span class="material-icons">chevron_right</span>
+        <span>CON-2025-042</span>
+      </div>
+
+      <!-- Back button and title section -->
+      <div style="margin-bottom: var(--spacing-lg);">
+        <a href="contracts.html" class="back-link" style="display: inline-flex; align-items: center; gap: 4px; color: var(--primary-main); text-decoration: none; margin-bottom: var(--spacing-md);">
+          <span class="material-icons" style="font-size: 18px;">arrow_back</span>
+          一覧に戻る
+        </a>
+
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: var(--spacing-md);">
+          <div>
+            <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-xs);">
+              <h1 style="margin: 0; font-size: 28px; color: var(--grey-900);">契約書 CON-2025-042</h1>
+              <span class="badge badge-success">締結済み</span>
+            </div>
+            <div style="color: var(--grey-600); font-size: var(--font-size-lg);">山田様邸 新築工事</div>
+          </div>
+          <div style="display: flex; gap: var(--spacing-sm);">
+            <button class="btn-secondary">
+              <span class="material-icons" style="font-size: 18px;">edit</span>
+              編集
+            </button>
+            <button class="icon-button" onclick="showContractMenu(event)">
+              <span class="material-icons">more_vert</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-button active" onclick="switchTab(event, 'overview')">概要</button>
+        <button class="tab-button" onclick="switchTab(event, 'payment')">支払スケジュール</button>
+        <button class="tab-button" onclick="switchTab(event, 'amendments')">変更履歴</button>
+        <button class="tab-button" onclick="switchTab(event, 'documents')">書類</button>
+        <button class="tab-button" onclick="switchTab(event, 'history')">履歴</button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-pane active">
+          <div class="info-grid">
+            <!-- Contract Basic Info -->
+            <div class="card">
+              <h2 style="display: flex; align-items: center; gap: 8px; margin-bottom: var(--spacing-lg);">
+                <span class="material-icons" style="color: #10B981;">article</span>
+                契約基本情報
+              </h2>
+
+              <div class="info-row">
+                <div class="info-label">契約番号:</div>
+                <div class="info-value" style="font-weight: 500;">CON-2025-042</div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-label">契約日:</div>
+                <div class="info-value">2025年2月28日</div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-label">契約金額:</div>
+                <div class="info-value" style="color: var(--primary-main); font-weight: 600; font-size: var(--font-size-lg);">¥44,500,000</div>
+              </div>
+
+              <div style="height: 1px; background: var(--grey-200); margin: var(--spacing-md) 0;"></div>
+
+              <div class="info-row">
+                <div class="info-label">顧客名:</div>
+                <div class="info-value">
+                  <a href="customer-detail.html" style="color: var(--primary-main); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                    山田太郎様
+                    <span class="material-icons" style="font-size: 16px;">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-label">案件名:</div>
+                <div class="info-value">
+                  <a href="project-detail.html" style="color: var(--primary-main); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                    山田様邸 新築工事
+                    <span class="material-icons" style="font-size: 16px;">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+
+              <div style="height: 1px; background: var(--grey-200); margin: var(--spacing-md) 0;"></div>
+
+              <div class="info-row">
+                <div class="info-label">工期:</div>
+                <div class="info-value">2025年3月1日 〜 2025年8月31日</div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-label">工期日数:</div>
+                <div class="info-value">184日間</div>
+              </div>
+
+              <div style="height: 1px; background: var(--grey-200); margin: var(--spacing-md) 0;"></div>
+
+              <div class="info-row">
+                <div class="info-label">担当者:</div>
+                <div class="info-value">田中太郎</div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-label">ステータス:</div>
+                <div class="info-value">
+                  <span class="badge badge-success">締結済み</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Conditions -->
+            <div class="card">
+              <h2 style="display: flex; align-items: center; gap: 8px; margin-bottom: var(--spacing-lg);">
+                <span class="material-icons" style="color: #F59E0B;">payments</span>
+                支払条件
+              </h2>
+
+              <div class="info-row">
+                <div class="info-label">支払方法:</div>
+                <div class="info-value">銀行振込</div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-label">支払回数:</div>
+                <div class="info-value">3回払い</div>
+              </div>
+
+              <div style="height: 1px; background: var(--grey-200); margin: var(--spacing-lg) 0;"></div>
+
+              <!-- Payment Schedule -->
+              <div style="display: flex; flex-direction: column; gap: var(--spacing-lg);">
+                <!-- Payment 1 - Paid -->
+                <div style="padding: var(--spacing-md); background: #F0FDF4; border-radius: var(--border-radius-md); border-left: 3px solid #10B981;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-sm);">
+                    <div style="font-weight: 600; color: var(--grey-900);">1回目: ¥13,350,000 (30%)</div>
+                    <span style="display: inline-flex; align-items: center; gap: 4px; color: #10B981; font-size: var(--font-size-sm); font-weight: 600;">
+                      <span class="material-icons" style="font-size: 18px;">check_circle</span>
+                      入金済
+                    </span>
+                  </div>
+                  <div style="color: var(--grey-600); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">
+                    タイミング: 着工時
+                  </div>
+                  <div style="color: var(--grey-600); font-size: var(--font-size-sm);">
+                    支払予定: 2025/03/01
+                  </div>
+                  <div style="color: #10B981; font-size: var(--font-size-sm); font-weight: 500;">
+                    入金日: 2025/03/01
+                  </div>
+                </div>
+
+                <!-- Payment 2 - Pending -->
+                <div style="padding: var(--spacing-md); background: #FEF3C7; border-radius: var(--border-radius-md); border-left: 3px solid #F59E0B;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-sm);">
+                    <div style="font-weight: 600; color: var(--grey-900);">2回目: ¥22,250,000 (50%)</div>
+                    <span style="display: inline-flex; align-items: center; gap: 4px; color: #F59E0B; font-size: var(--font-size-sm); font-weight: 600;">
+                      <span class="material-icons" style="font-size: 18px;">schedule</span>
+                      入金待ち
+                    </span>
+                  </div>
+                  <div style="color: var(--grey-600); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">
+                    タイミング: 上棟時
+                  </div>
+                  <div style="color: var(--grey-600); font-size: var(--font-size-sm);">
+                    支払予定: 2025/05/15
+                  </div>
+                </div>
+
+                <!-- Payment 3 - Pending -->
+                <div style="padding: var(--spacing-md); background: #FEF3C7; border-radius: var(--border-radius-md); border-left: 3px solid #F59E0B;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-sm);">
+                    <div style="font-weight: 600; color: var(--grey-900);">3回目: ¥8,900,000 (20%)</div>
+                    <span style="display: inline-flex; align-items: center; gap: 4px; color: #F59E0B; font-size: var(--font-size-sm); font-weight: 600;">
+                      <span class="material-icons" style="font-size: 18px;">schedule</span>
+                      入金待ち
+                    </span>
+                  </div>
+                  <div style="color: var(--grey-600); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">
+                    タイミング: 完成時
+                  </div>
+                  <div style="color: var(--grey-600); font-size: var(--font-size-sm);">
+                    支払予定: 2025/08/31
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contract Terms -->
+          <div class="card" style="margin-top: var(--spacing-lg);">
+            <h2 style="display: flex; align-items: center; gap: 8px; margin-bottom: var(--spacing-lg);">
+              <span class="material-icons" style="color: #875A7B;">gavel</span>
+              契約条項
+            </h2>
+
+            <div class="info-row">
+              <div class="info-label">保証期間:</div>
+              <div class="info-value">完成後2年間</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">違約金:</div>
+              <div class="info-value">契約金額の10%</div>
+            </div>
+
+            <div style="height: 1px; background: var(--grey-200); margin: var(--spacing-md) 0;"></div>
+
+            <div class="info-row" style="align-items: flex-start;">
+              <div class="info-label">特記事項:</div>
+              <div class="info-value">
+                <ul style="margin: 0; padding-left: 20px;">
+                  <li>天候不良による工期延長は協議の上決定</li>
+                  <li>追加工事は別途見積を作成</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Schedule Tab -->
+        <div id="payment" class="tab-pane">
+          <div class="card">
+            <h2>支払スケジュール</h2>
+            <p style="color: var(--grey-500);">支払スケジュール機能は準備中です。</p>
+          </div>
+        </div>
+
+        <!-- Amendments Tab -->
+        <div id="amendments" class="tab-pane">
+          <div class="card">
+            <h2>変更履歴</h2>
+            <p style="color: var(--grey-500);">変更履歴はありません。</p>
+          </div>
+        </div>
+
+        <!-- Documents Tab -->
+        <div id="documents" class="tab-pane">
+          <div class="card">
+            <h2>契約書類</h2>
+
+            <div style="display: flex; flex-direction: column; gap: var(--spacing-md); margin-top: var(--spacing-lg);">
+              <!-- Document Item -->
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--accent-grey); border-radius: var(--border-radius-md);">
+                <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                  <span class="material-icons" style="font-size: 32px; color: #EF4444;">picture_as_pdf</span>
+                  <div>
+                    <div style="font-weight: 500; color: var(--grey-900); margin-bottom: 4px;">契約書.pdf</div>
+                    <div style="font-size: var(--font-size-sm); color: var(--grey-500);">1.2MB • 2025/02/28 アップロード</div>
+                  </div>
+                </div>
+                <div style="display: flex; gap: var(--spacing-sm);">
+                  <button class="btn-secondary" style="padding: 8px 16px;">
+                    <span class="material-icons" style="font-size: 18px;">download</span>
+                    ダウンロード
+                  </button>
+                </div>
+              </div>
+
+              <!-- Document Item 2 -->
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--accent-grey); border-radius: var(--border-radius-md);">
+                <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                  <span class="material-icons" style="font-size: 32px; color: #EF4444;">picture_as_pdf</span>
+                  <div>
+                    <div style="font-weight: 500; color: var(--grey-900); margin-bottom: 4px;">重要事項説明書.pdf</div>
+                    <div style="font-size: var(--font-size-sm); color: var(--grey-500);">850KB • 2025/02/28 アップロード</div>
+                  </div>
+                </div>
+                <div style="display: flex; gap: var(--spacing-sm);">
+                  <button class="btn-secondary" style="padding: 8px 16px;">
+                    <span class="material-icons" style="font-size: 18px;">download</span>
+                    ダウンロード
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="history" class="tab-pane">
+          <div class="card">
+            <h2>履歴</h2>
+
+            <div class="notes-list" style="margin-top: var(--spacing-lg);">
+              <div class="note-item">
+                <div class="note-header">
+                  <span class="note-author">田中太郎</span>
+                  <span class="note-date">2025/03/01 14:30</span>
+                </div>
+                <div class="note-content">
+                  第1回目の支払いを確認しました。入金額: ¥13,350,000
+                </div>
+              </div>
+
+              <div class="note-item">
+                <div class="note-header">
+                  <span class="note-author">田中太郎</span>
+                  <span class="note-date">2025/02/28 10:00</span>
+                </div>
+                <div class="note-content">
+                  契約を締結しました。契約書をシステムに登録しました。
+                </div>
+              </div>
+
+              <div class="note-item">
+                <div class="note-header">
+                  <span class="note-author">田中太郎</span>
+                  <span class="note-date">2025/02/28 09:00</span>
+                </div>
+                <div class="note-content">
+                  契約書を作成しました。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function switchTab(event, tabId) {
+      // Remove active class from all tabs and panes
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+
+      // Add active class to clicked tab and corresponding pane
+      event.target.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function showContractMenu(event) {
+      event.stopPropagation();
+      alert('契約メニュー機能は準備中です。\n\n- 変更契約作成\n- PDF出力\n- 削除');
+    }
+  </script>
+</body>
+</html>

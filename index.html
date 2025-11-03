@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダッシュボード - HAMAYAシステム</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- HAMAYA Scripts -->
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- トップバー -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">
+          <span class="material-icons">menu</span>
+        </button>
+        <div class="logo">HAMAYA</div>
+      </div>
+
+      <div class="topbar-center">
+        <input type="text" class="search-box" placeholder="案件、顧客、見積を検索...">
+      </div>
+
+      <div class="topbar-right">
+        <div class="notification-icon">
+          <span class="material-icons">notifications</span>
+          <span class="notification-badge">3</span>
+        </div>
+        <div class="user-avatar">
+          <div class="avatar-circle">田</div>
+          <span>田中太郎</span>
+        </div>
+        <div style="font-size: 24px; color: #6B7280; cursor: pointer;">
+          <span class="material-icons">settings</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- サイドバー -->
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <ul class="sidebar-menu">
+          <li class="sidebar-menu-item active" onclick="location.href='index.html'">
+            <span class="sidebar-menu-item-icon material-icons">dashboard</span>
+            <span>ダッシュボード</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='projects.html'">
+            <span class="sidebar-menu-item-icon material-icons">assignment</span>
+            <span>案件管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='customers.html'">
+            <span class="sidebar-menu-item-icon material-icons">people</span>
+            <span>顧客管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='contracts.html'">
+            <span class="sidebar-menu-item-icon material-icons">article</span>
+            <span>契約管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='quotations.html'">
+            <span class="sidebar-menu-item-icon material-icons">description</span>
+            <span>見積管理</span>
+          </li>
+          <li class="sidebar-menu-item" onclick="location.href='invoices.html'">
+            <span class="sidebar-menu-item-icon material-icons">receipt</span>
+            <span>請求管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">engineering</span>
+            <span>工程管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">photo_camera</span>
+            <span>現場管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">account_balance_wallet</span>
+            <span>原価管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">shopping_cart</span>
+            <span>発注管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">receipt</span>
+            <span>請求管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">payment</span>
+            <span>入金管理</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">link</span>
+            <span>ダンドリ連携</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">bar_chart</span>
+            <span>レポート</span>
+          </li>
+          <li class="sidebar-menu-item">
+            <span class="sidebar-menu-item-icon material-icons">settings</span>
+            <span>設定</span>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- モバイル用オーバーレイ -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+
+      <!-- パンくずリスト -->
+      <nav class="breadcrumb">
+        <div class="breadcrumb-item">ホーム</div>
+      </nav>
+
+      <!-- ページヘッダー -->
+      <div class="page-header">
+        <h1 class="page-title">ダッシュボード</h1>
+        <div class="page-date">2025年11月2日</div>
+      </div>
+
+      <!-- KPIカード -->
+      <div class="kpi-grid" id="kpi-grid">
+        <!-- KPIカードは動的に生成されます -->
+      </div>
+
+      <!-- グラフエリア -->
+      <div class="grid-2col">
+
+        <!-- 売上推移グラフ -->
+        <div class="card">
+          <h2 style="font-size: 18px; font-weight: 500; margin-bottom: 16px;">売上推移（月次）</h2>
+          <div class="chart-placeholder">
+            <span class="material-icons" style="font-size: 48px; color: #8B5CF6;">show_chart</span><br>
+            <span style="font-size: 12px;">売上推移グラフ (実装時: Chart.js を使用)</span>
+          </div>
+          <div style="margin-top: 16px; text-align: center;">
+            <button class="btn btn-secondary">期間変更: 6ヶ月 <span class="material-icons" style="font-size: 16px; margin-left: 4px;">expand_more</span></button>
+          </div>
+        </div>
+
+        <!-- 案件ステータス内訳 -->
+        <div class="card">
+          <h2 style="font-size: 18px; font-weight: 500; margin-bottom: 16px;">案件ステータス内訳</h2>
+          <div class="chart-placeholder" style="height: 250px;">
+            <span class="material-icons" style="font-size: 48px; color: #8B5CF6;">donut_large</span><br>
+            <span style="font-size: 12px;">円グラフ (実装時: Chart.js ドーナツチャート)</span>
+          </div>
+          <div style="margin-top: 16px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span><span style="color: #2196F3;">■</span> 追客中</span>
+              <span>10件 (25%)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span><span style="color: #FF9800;">■</span> 契約中</span>
+              <span>14件 (35%)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span><span style="color: #4CAF50;">■</span> 着工中</span>
+              <span>12件 (30%)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span><span style="color: #9E9E9E;">■</span> 完工</span>
+              <span>4件 (10%)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- リストエリア -->
+      <div class="grid-2col">
+
+        <!-- 最近の案件 -->
+        <div class="card">
+          <h2 style="font-size: 18px; font-weight: 500; margin-bottom: 16px;">最近の案件</h2>
+          <ul class="list" id="recent-projects-list">
+            <!-- 最近の案件は動的に生成されます -->
+          </ul>
+          <div style="text-align: center; margin-top: 16px;">
+            <a href="projects.html" style="font-size: 14px; display: inline-flex; align-items: center; gap: 4px;">
+              すべての案件を見る
+              <span class="material-icons" style="font-size: 16px;">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 要対応タスク -->
+        <div class="card">
+          <h2 style="font-size: 18px; font-weight: 500; margin-bottom: 16px;">要対応タスク</h2>
+          <div style="padding: 12px; background: #FEF3C7; border-left: 4px solid #F59E0B; margin-bottom: 16px; border-radius: 4px;">
+            <div style="font-weight: 500; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <span class="material-icons" style="color: #F59E0B;">warning</span>
+              見積承認待ち (3件)
+            </div>
+            <div style="font-size: 14px; color: #6B7280; margin-left: 36px;">
+              <div>• 見積-2025-101 山田様邸</div>
+              <div>• 見積-2025-102 佐藤商店</div>
+              <div>• 見積-2025-103 田中PJ</div>
+            </div>
+          </div>
+          <div style="padding: 12px; background: #FEE2E2; border-left: 4px solid #EF4444; margin-bottom: 16px; border-radius: 4px;">
+            <div style="font-weight: 500; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <span class="material-icons" style="color: #EF4444;">schedule</span>
+              工程遅延警告 (1件)
+            </div>
+            <div style="font-size: 14px; color: #6B7280; margin-left: 36px;">
+              <div>• 佐藤商店改修工事 (完了予定日超過)</div>
+            </div>
+          </div>
+          <div style="padding: 12px; background: #DBEAFE; border-left: 4px solid #3B82F6; border-radius: 4px;">
+            <div style="font-weight: 500; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <span class="material-icons" style="color: #3B82F6;">receipt</span>
+              請求書未発行 (2件)
+            </div>
+            <div style="font-size: 14px; color: #6B7280; margin-left: 36px;">
+              <div>• 田中PJ（完工済み）</div>
+              <div>• 鈴木様邸（完工済み）</div>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 16px;">
+            <a href="#" style="font-size: 14px; display: inline-flex; align-items: center; gap: 4px;">
+              すべてのタスクを見る
+              <span class="material-icons" style="font-size: 16px;">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- クイックアクション -->
+      <div class="quick-actions">
+        <button class="btn btn-primary">+ 新規案件</button>
+        <button class="btn btn-primary">+ 見積作成</button>
+        <button class="btn btn-primary">+ 請求書作成</button>
+        <button class="btn btn-secondary">📷 現場写真確認</button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // ========================================
+    // ページ初期化
+    // ========================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadKPIData();
+      loadRecentProjects();
+    });
+
+    // ========================================
+    // KPIデータの読み込みと表示
+    // ========================================
+
+    function loadKPIData() {
+      const projects = getProjects();
+      const contracts = getContracts();
+      const customers = getCustomers();
+
+      // 今月の契約総額を計算
+      const now = new Date();
+      const thisMonth = now.getMonth();
+      const thisYear = now.getFullYear();
+
+      const thisMonthContracts = contracts.filter(c => {
+        const contractDate = new Date(c.contract_date);
+        return contractDate.getMonth() === thisMonth && contractDate.getFullYear() === thisYear;
+      });
+
+      const monthlyRevenue = calculateTotalAmount(thisMonthContracts, 'contract_amount');
+
+      // 進行中の案件数
+      const inProgressProjects = projects.filter(p => p.status === 'in_progress');
+
+      // 締結済みの契約数
+      const signedContracts = contracts.filter(c => c.status === 'signed');
+
+      // KPIカードを生成
+      const kpiGrid = document.getElementById('kpi-grid');
+      kpiGrid.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-card-icon" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: white;">
+            <span class="material-icons">attach_money</span>
+          </div>
+          <div class="kpi-card-label">今月契約額</div>
+          <div class="kpi-card-value">${formatCurrency(monthlyRevenue)}</div>
+          <div class="kpi-card-change">
+            <span>${thisMonthContracts.length}件</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-icon" style="background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%); color: white;">
+            <span class="material-icons">assignment_turned_in</span>
+          </div>
+          <div class="kpi-card-label">締結済み契約</div>
+          <div class="kpi-card-value">${signedContracts.length}件</div>
+          <div class="kpi-card-change">
+            <span>${formatCurrency(calculateTotalAmount(signedContracts, 'contract_amount'))}</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-icon" style="background: linear-gradient(135deg, #875A7B 0%, #6D4764 100%); color: white;">
+            <span class="material-icons">engineering</span>
+          </div>
+          <div class="kpi-card-label">進行中の案件</div>
+          <div class="kpi-card-value">${inProgressProjects.length}件</div>
+          <div class="kpi-card-change">
+            <span>${formatCurrency(calculateTotalAmount(inProgressProjects, 'budget'))}</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-icon" style="background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%); color: white;">
+            <span class="material-icons">people</span>
+          </div>
+          <div class="kpi-card-label">登録顧客</div>
+          <div class="kpi-card-value">${customers.length}件</div>
+          <div class="kpi-card-change">
+            <span>総取引額 ${formatCurrencyShort(calculateTotalAmount(customers, 'total_sales'))}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // ========================================
+    // 最近の案件の読み込みと表示
+    // ========================================
+
+    function loadRecentProjects() {
+      const projects = getProjects();
+
+      // 更新日時でソートして最新3件を取得
+      const recentProjects = sortData(projects, 'updated_at', 'desc').slice(0, 3);
+
+      const listElement = document.getElementById('recent-projects-list');
+      listElement.innerHTML = '';
+
+      recentProjects.forEach(project => {
+        const enriched = enrichProjectData(project);
+
+        const li = document.createElement('li');
+        li.className = 'list-item';
+        li.style.cursor = 'pointer';
+        li.onclick = () => location.href = `project-detail.html?id=${project.id}`;
+
+        li.innerHTML = `
+          <div>
+            <div class="list-item-title">
+              <span class="material-icons" style="font-size: 18px; vertical-align: middle; color: #06B6D4;">assignment</span>
+              ${escapeHtml(project.name)}
+            </div>
+            <div class="list-item-meta">
+              ${getProjectStatusBadge(project.status)}
+              <span style="margin-left: 8px;">${formatRelativeTime(project.updated_at)}更新</span>
+            </div>
+            <div class="list-item-meta" style="margin-top: 4px;">
+              担当: ${escapeHtml(enriched.assignee.name)} | 顧客: ${escapeHtml(enriched.customer.name)}
+            </div>
+          </div>
+        `;
+
+        listElement.appendChild(li);
+      });
+    }
+
+    // ========================================
+    // サイドバーの開閉
+    // ========================================
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+  </script>
+
+</body>
+</html>
